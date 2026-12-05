@@ -6,6 +6,21 @@ READ_COUNT files how many cards are marked read. Unread cards stay on the shelf 
 
 The screen is sepia paper in the light theme and dark umber in the dark theme. A control in the header switches them.
 
+Website: https://imrandev.bd
+
+## Features
+
+- **Year stamp.** Every card shows the year in the corner, in light sepia and in the dark theme.
+- **One sentence.** The writer enters one short sentence that ends with a single period. The desk does not generate it.
+- **Read mark.** A learner marks a card read or unread. The sentence is left alone.
+- **READ_COUNT.** The job files how many cards are marked read. An office button and npm run jobs run the same worker.
+- **readEnabled.** Turn the flag off and the job skips. The stored count stays where it was.
+- **Roles.** ADMIN, STAFF, and USER. Staff cannot edit roles or delete users in the server actions.
+- **CSV.** Signed-in readers can download the shelf. Staff and admin exports include writer and reader names.
+- **Journal.** Real essays live in the journal and can be edited in the office.
+- **Audit.** Sign-ins, card edits, read marks, and job runs are written to the audit log.
+- **No extras.** No Redis, no outbound email, no checkout, no file upload, and no live model.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, ESLint, Prisma with SQLite at `prisma/dev.db`, bcryptjs passwords, and an HS256 JWT in an httpOnly cookie. Middleware protects the desk, the admin, and the CSV route. Roles are ADMIN, STAFF, and USER. Staff cannot edit roles or delete users; those server actions check the role directly.
